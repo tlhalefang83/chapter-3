@@ -1,0 +1,49 @@
+### GET /
+GET http://localhost:5600/
+
+### register a user
+POST http://localhost:5600/auth/register
+Content-Type: application/json
+
+{
+    "username":"johnDIBoy@gmail.com",
+    "password":"123123111"
+}
+
+### login a user
+POST http://localhost:5600/auth/login
+Content-Type: application/json
+
+{
+    "username":"johnDIBoy@gmail.com",
+    "password":"123123111"
+}
+
+### fetch all todos GET/TODOS(protected)
+
+GET http://localhost:5600/todos
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzg1MjI3MDExLCJleHAiOjE3ODUzMTM0MTF9.MIayZqXe_3q3kuRIxXb1Iunfy5y-lj7iEcGSQGg9YGw
+### Creates a new todo Post/Todos (protected)
+
+POST http://localhost:5600/todos
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzg1MjI2ODkyLCJleHAiOjE3ODUzMTMyOTJ9.jdZg2zoP_owlHu01iSXZYs19UVILIdRsQIGLYCoNEpc
+Content-Type: application/json
+
+{
+     "task":"study hard and work hard, stay hard"
+}
+
+### update a todo PUT/TODOS/:ID (protected)
+
+PUT http://localhost:5600/todos/2
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzg1MDU2NjgyLCJleHAiOjE3ODUxNDMwODJ9.ojlImeaevo0--lxOBC4Su1uje_J2Vsm-yCmAD6LiMsI
+Content-Type: application/json
+
+{
+    "completed": 1
+}
+
+### delete a todo PUT/TODOS/:ID (protected)
+
+DELETE http://localhost:5600/todos/2
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzg1MDU2NjgyLCJleHAiOjE3ODUxNDMwODJ9.ojlImeaevo0--lxOBC4Su1uje_J2Vsm-yCmAD6LiMsI
